@@ -1,0 +1,172 @@
+<div class="dashboard-wrapper d-flex">
+  <!-- Sidebar -->
+  <aside class="sidebar d-flex flex-column p-3">
+    <div class="brand-section mb-5 d-flex align-items-center">
+      <div class="brand-logo me-2 d-flex align-items-center justify-content-center">
+        <i class="bi bi-grid-fill"></i>
+      </div>
+      <div class="brand-text">
+        <h5 class="mb-0">Cognitive Curator</h5>
+        <small class="text-muted text-uppercase" style="font-size: 0.65rem;">Premium RAG Interface</small>
+      </div>
+    </div>
+
+    <nav class="nav flex-column mb-auto">
+      <a class="nav-link active mb-2" href="#">
+        <i class="bi bi-folder2-open me-2"></i> Dashboard/Files
+      </a>
+      <a class="nav-link mb-2" href="#">
+        <i class="bi bi-robot me-2"></i> AI Assistant
+      </a>
+      <a class="nav-link mb-2" href="#">
+        <i class="bi bi-gear me-2"></i> Settings
+      </a>
+    </nav>
+
+    <div class="user-profile p-2 mt-auto border-top border-secondary d-flex align-items-center">
+      <div class="avatar me-2 bg-secondary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+        <i class="bi bi-person-fill"></i>
+      </div>
+      <div class="user-info">
+        <div class="fw-bold">{{ userProfile.name }}</div>
+        <div class="text-muted" style="font-size: 0.75rem;">{{ userProfile.tier }}</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content flex-grow-1">
+    <!-- Header -->
+    <header class="header p-3 glass-effect sticky-top d-flex align-items-center justify-content-between">
+      <div class="search-bar flex-grow-1 me-4">
+        <div class="input-group">
+          <span class="input-group-text bg-transparent border-end-0 border-secondary">
+            <i class="bi bi-search text-muted"></i>
+          </span>
+          <input type="text" class="form-control bg-transparent border-start-0 border-secondary text-white"
+                 placeholder="Search curated files..." [(ngModel)]="searchQuery">
+        </div>
+      </div>
+      <div class="header-actions d-flex align-items-center gap-3">
+        <button class="btn btn-link text-white text-decoration-none">
+          <i class="bi bi-bell"></i>
+        </button>
+        <button class="btn btn-link text-white text-decoration-none">
+          <i class="bi bi-question-circle"></i>
+        </button>
+        <button class="btn btn-pumpkin px-4 rounded-3 d-flex align-items-center gap-2">
+          <i class="bi bi-file-earmark-arrow-up"></i> Upload Files
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Section -->
+    <div class="container-fluid p-4">
+      <div class="row">
+        <!-- Dashboard Content -->
+        <div class="col-lg-9">
+          <div class="mb-4">
+            <h1 class="fw-bold mb-2">Knowledge Base</h1>
+            <div class="d-flex align-items-center gap-2">
+              <span class="badge badge-active-index px-3 py-2">ACTIVE INDEX</span>
+              <span class="text-muted">1,248 items retrieved across 12 collections</span>
+            </div>
+          </div>
+
+          <!-- Files Table Card -->
+          <div class="card bg-surface border-0 rounded-4 overflow-hidden">
+            <div class="card-body p-0">
+              <div class="table-responsive">
+                <table class="table table-dark table-hover mb-0">
+                  <thead class="text-muted border-bottom border-secondary">
+                    <tr>
+                      <th class="ps-4 py-3 fw-normal" style="font-size: 0.75rem;">FILE NAME</th>
+                      <th class="py-3 fw-normal" style="font-size: 0.75rem;">TYPE</th>
+                      <th class="py-3 fw-normal" style="font-size: 0.75rem;">SIZE</th>
+                      <th class="py-3 fw-normal" style="font-size: 0.75rem;">ADDED</th>
+                      <th class="pe-4 py-3 fw-normal" style="font-size: 0.75rem;">STATUS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let file of files" class="align-middle">
+                      <td class="ps-4 py-3">
+                        <div class="d-flex align-items-center">
+                          <div class="file-icon-container me-3 d-flex align-items-center justify-content-center rounded-3"
+                               [ngClass]="file.iconBg" style="width: 40px; height: 40px;">
+                            <i [class]="file.icon"></i>
+                          </div>
+                          <div>
+                            <div class="fw-bold">{{ file.name }}</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">{{ file.category }}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 text-muted">{{ file.type }}</td>
+                      <td class="py-3 text-muted">{{ file.size }}</td>
+                      <td class="py-3 text-muted">{{ file.added }}</td>
+                      <td class="pe-4 py-3">
+                        <span class="badge rounded-pill px-3 py-1"
+                              [ngClass]="file.status === 'Indexed' ? 'badge-indexed' : 'badge-processing'">
+                          <i class="bi bi-circle-fill me-1" style="font-size: 0.4rem;"
+                             [style.color]="file.status === 'Indexed' ? '#28a745' : '#6610f2'"></i>
+                          {{ file.status }}
+                        </span>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-3 d-flex justify-content-between align-items-center border-top border-secondary">
+                <div class="text-muted small">Showing 1-4 of 1,248 files</div>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-outline-secondary btn-sm rounded-circle" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-chevron-left"></i></button>
+                  <button class="btn btn-outline-secondary btn-sm rounded-circle" style="width: 32px; height: 32px; display: flex; align-items: center; justify-content: center;"><i class="bi bi-chevron-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar Widgets -->
+        <div class="col-lg-3">
+          <!-- Storage Utilization -->
+          <div class="card bg-surface border-0 rounded-4 mb-4">
+            <div class="card-body">
+              <h6 class="text-muted text-uppercase mb-4" style="font-size: 0.75rem;">Storage Utilization</h6>
+              <div class="d-flex align-items-end mb-2">
+                <span class="fs-2 fw-bold">{{ storage.used }}</span>
+                <span class="text-muted ms-1 mb-2">{{ storage.unit }}</span>
+              </div>
+              <div class="text-muted small mb-3">of {{ storage.total }} {{ storage.unit }} premium allocation</div>
+              <div class="progress bg-dark" style="height: 6px;">
+                <div class="progress-bar bg-teal" role="progressbar" [style.width]="storagePercentage + '%'"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Content Diversity -->
+          <div class="card bg-surface border-0 rounded-4 mb-4">
+            <div class="card-body">
+              <h6 class="text-muted text-uppercase mb-4" style="font-size: 0.75rem;">Content Diversity</h6>
+              <div class="diversity-list">
+                <div *ngFor="let item of diversity" class="d-flex align-items-center mb-3">
+                  <div class="dot me-3" [style.background-color]="item.color" style="width: 8px; height: 8px; border-radius: 50%;"></div>
+                  <span class="small">{{ item.label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Tip -->
+          <div class="card bg-surface border-0 rounded-4 ai-tip-card">
+            <div class="card-body">
+              <div class="text-indigo mb-3"><i class="bi bi-lightbulb-fill"></i></div>
+              <h6 class="fw-bold mb-2">AI Tip</h6>
+              <p class="text-muted small mb-0">{{ aiTip }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
